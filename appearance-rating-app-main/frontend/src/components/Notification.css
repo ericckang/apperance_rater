@@ -1,0 +1,70 @@
+.notification {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  z-index: 2000;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.notification.visible {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.notification-content {
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(20px);
+  color: white;
+  padding: 1.5rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 300px;
+  text-align: center;
+}
+
+.notification-icon {
+  font-size: 2rem;
+  animation: bounce 0.6s ease-in-out;
+}
+
+.notification-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (max-width: 768px) {
+  .notification-content {
+    padding: 1rem 1.5rem;
+    min-width: 250px;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .notification-icon {
+    font-size: 1.5rem;
+  }
+  
+  .notification-text {
+    font-size: 1rem;
+  }
+}
